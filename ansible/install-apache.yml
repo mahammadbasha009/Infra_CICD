@@ -1,7 +1,21 @@
 ---
-- hosts: web
+- name: Install Apache on Ubuntu
+  hosts: web
   become: yes
+
   tasks:
-    - yum:
-        name: httpd
+
+    - name: Update apt cache
+      apt:
+        update_cache: yes
+
+    - name: Install Apache
+      apt:
+        name: apache2
         state: present
+
+    - name: Start Apache
+      service:
+        name: apache2
+        state: started
+        enabled: yes
