@@ -4,13 +4,6 @@ pipeline {
 
     stages {
 
-        stage('Checkout') {
-            steps {
-                git branch: 'main',
-                    url: 'https://github.com/mahammadbasha009/Infra_CICD.git'
-            }
-        }
-
         stage('Infrastructure Deployment') {
             steps {
                 bat 'call scripts\\deploy.bat'
